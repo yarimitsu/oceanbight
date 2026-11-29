@@ -52,3 +52,6 @@ Thumbs.db
 *.bak
 *.tmp
 *.temp
+
+# Local helper scripts (not part of the website)
+tools/

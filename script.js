@@ -56,8 +56,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (prevBtn && nextBtn) {
             prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
             nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
-            setInterval(() => showSlide(currentIndex + 1), 5000);
             showSlide(currentIndex);
+
+            // Start autoplay only after the first user interaction. Browsers stop
+            // recording Largest Contentful Paint at first input; if slides rotate
+            // before then, each newly visible slide is reported as a late LCP
+            // (seen in Cloudflare as ~67 s "render delay" on the active slide).
+            const startEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+            let autoplayStarted = false;
+            const startAutoplay = () => {
+                if (autoplayStarted) return;
+                autoplayStarted = true;
+                startEvents.forEach(evt => window.removeEventListener(evt, startAutoplay));
+                setInterval(() => showSlide(currentIndex + 1), 5000);
+            };
+            startEvents.forEach(evt =>
+                window.addEventListener(evt, startAutoplay, { once: true, passive: true }));
         }
     }
 
@@ -73,14 +87,13 @@ document.addEventListener('DOMContentLoaded', () => {
             submitButton.disabled = true;
             submitButton.textContent = 'Sending...';
 
-            // Reset on error (form will redirect to thank you page on success)
+            // On success Formspree navigates away, so this only runs if the
+            // submission stalled or failed: re-enable the button after 10 s.
             setTimeout(() => {
-                if (!window.location.href.includes('thanks.html')) {
-                    submitButton.classList.remove('loading');
-                    submitButton.disabled = false;
-                    submitButton.textContent = originalText;
-                }
-            }, 10000); // Reset after 10 seconds if still on page
+                submitButton.classList.remove('loading');
+                submitButton.disabled = false;
+                submitButton.textContent = originalText;
+            }, 10000);
         });
     }
 
