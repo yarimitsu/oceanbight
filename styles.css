@@ -1177,6 +1177,14 @@ section h2,
     }
 }
 
+/* Phones: center the headshot once it stacks above the bio text */
+@media (max-width: 768px) {
+    .headshot-container {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
 /* Narrowest phones (~360px): tighten link spacing so the five links stay on one row */
 @media (max-width: 380px) {
     .sidebar-nav {
