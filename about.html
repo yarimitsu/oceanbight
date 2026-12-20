@@ -62,6 +62,14 @@
         .appt th, .appt td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--glass-border); vertical-align: top; }
         .appt th { color: var(--text-primary); font-weight: 600; }
         .appt .when { white-space: nowrap; }
+        @media (max-width: 600px) {
+            .appt thead { display: none; }
+            .appt, .appt tbody, .appt tr, .appt td { display: block; width: 100%; }
+            .appt tr { padding: .7rem 0; border-bottom: 1px solid var(--glass-border); }
+            .appt td { border: 0; padding: .1rem 0; }
+            .appt td:first-child { color: var(--text-primary); font-weight: 600; }
+            .appt .when { white-space: normal; font-size: var(--font-size-sm); }
+        }
         .pub-list { list-style: none; padding: 0; }
         .pub-list li {
             padding: .9rem 0; border-bottom: 1px solid var(--glass-border);
@@ -242,7 +250,8 @@
             <h2 class="section-header">Scientific Leadership and Appointments</h2>
             <div class="ob-card">
                 <table class="appt">
-                    <tr><th>Role</th><th>Organization</th><th>Dates</th></tr>
+                    <thead><tr><th>Role</th><th>Organization</th><th>Dates</th></tr></thead>
+                    <tbody>
                     <tr><td>Marine Scientist (founder)</td><td>Ocean Bight LLC</td><td class="when">2025&ndash;present</td></tr>
                     <tr><td>Pelagic Component Lead</td><td><a href="https://gulfwatchalaska.org/" target="_blank">Gulf Watch Alaska</a></td><td class="when">2017&ndash;present</td></tr>
                     <tr><td>Principal Investigator, Forage Fish Monitoring</td><td>Gulf Watch Alaska (Exxon Valdez Oil Spill Trustee Council)</td><td class="when">2012&ndash;present; funded through FY31</td></tr>
@@ -250,6 +259,7 @@
                     <tr><td>Affiliate Researcher</td><td>University of Alaska Fairbanks</td><td class="when">2026&ndash;present</td></tr>
                     <tr><td>Climate Science Fellow</td><td>Surge Climate Talent</td><td class="when">2026</td></tr>
                     <tr><td>Seabird and Forage Fish Program Lead</td><td>U.S. Geological Survey, Alaska Science Center</td><td class="when">2010&ndash;2025</td></tr>
+                    </tbody>
                 </table>
             </div>
         </section>
