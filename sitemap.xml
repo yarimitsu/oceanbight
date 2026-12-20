@@ -9,6 +9,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://oceanbight.com/publications.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://oceanbight.com/AK_seabirds_OISST_summaries/</loc>
     <priority>0.7</priority>
   </url>

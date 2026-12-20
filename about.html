@@ -4,747 +4,311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Ocean Bight, LLC</title>
+    <title>About - Mayumi Arimitsu, PhD | Ocean Bight, LLC</title>
+    <meta name="description" content="Mayumi Arimitsu, PhD, is a marine scientist in Juneau, Alaska, studying forage fish, seabirds, whales, and the ocean conditions that link them.">
     <link rel="canonical" href="https://oceanbight.com/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://oceanbight.com/about.html">
+    <meta property="og:title" content="About - Mayumi Arimitsu, PhD | Ocean Bight, LLC">
+    <meta property="og:description" content="Mayumi Arimitsu, PhD, is a marine scientist in Juneau, Alaska, studying forage fish, seabirds, whales, and the ocean conditions that link them.">
+    <meta property="og:image" content="https://oceanbight.com/images/logo.jpg">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mayumi Arimitsu",
+        "honorificSuffix": "PhD",
+        "jobTitle": "Marine Scientist",
+        "worksFor": {"@type": "Organization", "name": "Ocean Bight LLC", "url": "https://oceanbight.com/"},
+        "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Alaska Fairbanks"},
+        "alumniOf": [
+            {"@type": "CollegeOrUniversity", "name": "University of Alaska Fairbanks"},
+            {"@type": "CollegeOrUniversity", "name": "University of California, Santa Cruz"}
+        ],
+        "address": {"@type": "PostalAddress", "addressLocality": "Juneau", "addressRegion": "AK", "addressCountry": "US"},
+        "url": "https://oceanbight.com/about.html",
+        "image": "https://oceanbight.com/images/headshot.jpg",
+        "knowsAbout": ["forage fish", "seabirds", "marine heatwaves", "glacier-ocean interactions", "endangered species", "Bayesian spatiotemporal models"]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    
+    <!-- Page-specific components -->
+    <style>
+        .identity h1 {
+            font-family: var(--font-heading); font-size: var(--font-size-h1); font-weight: 600;
+            margin: 0 0 .25rem; color: var(--text-primary);
+        }
+        .identity .role { font-size: var(--font-size-xl); color: var(--primary-color); margin: 0; }
+        .identity .place { color: var(--text-secondary); margin: .25rem 0 1rem; }
+        .ob-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+        .ob-card {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md); padding: 1.25rem;
+        }
+        .ob-card h3 { margin-top: 0; color: var(--primary-color); font-family: var(--font-heading); font-size: var(--font-size-xl); font-weight: 600; }
+        .ob-card p { color: var(--text-secondary); margin: .5rem 0; line-height: var(--line-height-relaxed); }
+        .ob-card .keypubs { font-size: var(--font-size-sm); }
+        .ob-card .keypubs a { color: var(--primary-color); }
+        .pillar .word {
+            font-family: var(--font-heading); font-size: var(--font-size-h2); font-weight: 600;
+            color: var(--text-primary); margin: 0;
+        }
+        .pillar .lede { color: var(--primary-color); font-weight: 500; }
+        .pillar ul { color: var(--text-secondary); padding-left: 1.1rem; line-height: var(--line-height-relaxed); }
+        .appt { width: 100%; border-collapse: collapse; color: var(--text-secondary); }
+        .appt th, .appt td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--glass-border); vertical-align: top; }
+        .appt th { color: var(--text-primary); font-weight: 600; }
+        .appt .when { white-space: nowrap; }
+        .pub-list { list-style: none; padding: 0; }
+        .pub-list li {
+            padding: .9rem 0; border-bottom: 1px solid var(--glass-border);
+            color: var(--text-secondary); line-height: var(--line-height-relaxed);
+        }
+        .pub-list .cite { color: var(--text-primary); }
+        .pub-list .why { display: block; margin-top: .25rem; }
+        .pub-list a { color: var(--primary-color); }
+        .two-col { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .two-col h3 { color: var(--primary-color); font-family: var(--font-heading); font-weight: 600; }
+        .two-col p { color: var(--text-secondary); margin: .2rem 0 .8rem; }
+        .cta { display: inline-block; margin-top: 1rem; }
+        section { margin-bottom: 3rem; }
+    </style>
 </head>
 
 <body>
-    <!-- Sidebar Navigation -->
     <aside class="sidebar">
         <div class="logo-container">
-            <img src="images/logo.jpg" alt="Ocean Bight Logo">
+            <img src="images/logo.jpg" alt="Ocean Bight logo">
             <div class="logo-text">Ocean Bight, LLC</div>
         </div>
-        <nav class="sidebar-nav">
-            <a href="/#hero">Home</a> <!-- Points to top of index.html -->
-            <a href="about.html">CV</a> <!-- Current page -->
-            <a href="/#projects">Projects</a>
-            <a href="/#contact">Contact</a>
+        <nav class="sidebar-nav" aria-label="Main">
+            <a href="index.html#hero">Home</a>
+            <a href="about.html" aria-current="page">About</a>
+            <a href="publications.html">Publications</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#boat-safe" class="sidebar-subnav">Boat Safe</a>
+            <a href="index.html#contact">Contact</a>
         </nav>
     </aside>
 
-    <!-- Main Content Area -->
     <main class="main-content">
-        <section id="professional-bio" class="fade-in">
-            <h2 class="section-header">Professional Biography</h2>
 
+        <!-- 1. Identity + biography -->
+        <section id="about" class="fade-in">
             <div class="bio-container">
                 <div class="headshot-container">
-                    <img src="images/headshot.jpg" alt="Headshot of Dr. Arimitsu" class="headshot">
+                    <img src="images/headshot.jpg" alt="Mayumi Arimitsu" class="headshot">
                     <div class="headshot-caption">
-                        <p>Mayumi Arimitsu, PhD<br>
-                            Juneau, Alaska USA<br>
-                            <a href="mailto:marimitsu@oceanbight.com">marimitsu@oceanbight.com</a>
-                        </p>
+                        <p><a href="mailto:marimitsu@oceanbight.com">marimitsu@oceanbight.com</a></p>
                     </div>
                 </div>
-                <div class="bio-text">
-                    <p><em>As a research marine scientist for over 20 years, my work has focused on assessing status
-                            and trends of rare or threatened species, documenting effects of glacier dynamics on coastal
-                            fjord ecosystems, and identifying impacts of novel ocean climate patterns on the functioning
-                            of marine food webs in Alaska. </em></p>
+                <div class="bio-text identity">
+                    <h1>Mayumi Arimitsu, PhD</h1>
+                    <!-- Title chosen by MLA, Dec 2026 -->
+                    <p class="role">Marine Scientist &middot; Ocean Bight LLC</p>
+                    <p class="place">Juneau, Alaska</p>
 
-                    <h3>Summary of Qualifications</h3>
+                    <p>I am a marine scientist with more than 25 years of research in Alaska. I study forage fish,
+                        the seabirds and whales that depend on them, and the ocean conditions that link them.</p>
+
+                    <p>Most of my work builds on long-term monitoring: acoustic&ndash;trawl surveys, seabird colony
+                        studies, and predator diets. I combine these data in Bayesian and spatiotemporal models
+                        to track how food webs respond to marine heatwaves, glacier runoff, and other change.</p>
+
+                    <p>I started Ocean Bight in 2025 after more than two decades with the U.S. Geological Survey.
+                        I continue to lead forage fish monitoring for Gulf Watch Alaska, and I am looking for ways
+                        to share this science more widely by working with scientists, artists, and teachers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education and employment -->
+        <section id="credentials" class="fade-in">
+            <h2 class="section-header">Education and Employment</h2>
+            <div class="two-col">
+                <div>
+                    <h3>Education</h3>
+                    <p><strong>PhD, Fisheries</strong>: University of Alaska Fairbanks, 2016</p>
+                    <p><strong>MSc, Fisheries</strong>: University of Alaska Fairbanks, 2009</p>
+                    <p><strong>Secondary Teaching Credential Program</strong>: Humboldt State University, 2000</p>
+                    <p><strong>BA, Biology</strong>: University of California Santa Cruz, 1998</p>
+                </div>
+                <div>
+                    <h3>Employment</h3>
+                    <p><strong>Marine Scientist</strong>, Ocean Bight LLC: 2025&ndash;present</p>
+                    <p><strong>Research Ecologist</strong>, USGS Alaska Science Center: 2010&ndash;2025</p>
+                    <p><strong>Fishery Biologist</strong>, USGS Alaska Science Center: 2002&ndash;2010</p>
+                    <p><strong>Field Biologist (seasonal)</strong>, USGS Alaska Science Center: 1998&ndash;2001</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contributions by theme -->
+        <section id="contributions" class="fade-in">
+            <h2 class="section-header">Scientific Contributions</h2>
+            <div class="ob-grid">
+                <div class="ob-card">
+                    <h3>Marine heatwaves and ecosystem resilience</h3>
+                    <p>Identifying how extreme ocean warming disrupts forage fish communities, energy transfer
+                        through food webs, and marine predator populations.</p>
+                    <p class="keypubs"><a href="#pub-arimitsu-2021">Arimitsu et al. 2021</a>;
+                        <a href="publications.html#pub-marsteller-2024">Marsteller et al. 2024</a>;
+                        <a href="#pub-piatt-2020">Piatt et al. 2020</a>;
+                        <a href="#pub-piatt-2024">Piatt et al. 2024</a>;
+                        <a href="publications.html#pub-schoen-2022a">Schoen et al. 2022</a>;
+                        <a href="#pub-suryan-2021">Suryan et al. 2021</a></p>
+                </div>
+                <div class="ob-card">
+                    <h3>Forage fish ecology and trophic dynamics</h3>
+                    <p>Prey availability, nutritional quality, and competition with fisheries, and what they mean for
+                        seabirds, humpback whales, and endangered Cook Inlet beluga whales.</p>
+                    <p class="keypubs"><a href="publications.html#pub-arimitsu-2008">Arimitsu et al. 2008</a>;
+                        <a href="#pub-arimitsu-2021">Arimitsu et al. 2021</a>;
+                        <a href="publications.html#pub-donnelly-2024">Donnelly et al. 2024</a>;
+                        <a href="publications.html#pub-mcgowan-2020">McGowan et al. 2020</a>;
+                        <a href="publications.html#pub-robinson-2023">Robinson et al. 2023</a>;
+                        <a href="publications.html#pub-schoen-2018">Schoen et al. 2018</a>;
+                        <a href="#pub-singh-2025">Singh et al. 2025</a>;
+                        <a href="publications.html#pub-thompson-2019">Thompson et al. 2019</a>;
+                        <a href="#pub-vonbiela-2019">von Biela et al. 2019</a></p>
+                </div>
+                <div class="ob-card">
+                    <h3>Endangered species and population assessments</h3>
+                    <p>Status reviews and population assessments for declining and listed species, mapping critical habitat and linking
+                        abundance to environmental drivers.</p>
+                    <p class="keypubs"><a href="publications.html#pub-arimitsu-2011">Arimitsu et al. 2011</a>;
+                        <a href="#pub-arimitsu-2023">Arimitsu et al. 2023</a>;
+                        <a href="publications.html#pub-madison-2011">Madison et al. 2011</a>;
+                        <a href="publications.html#rep-piatt-2007">Piatt et al. 2007</a>;
+                        <a href="publications.html#pub-piatt-2011">Piatt et al. 2011</a>;
+                        <a href="publications.html#pub-piatt-2021">Piatt et al. 2021</a>;
+                        <a href="#pub-stoner-2026">Stoner et al. 2026</a>;
+                        <a href="#pub-sydeman-2025">Sydeman et al. 2025</a></p>
+                </div>
+                <div class="ob-card">
+                    <h3>Glacier&ndash;ocean interactions</h3>
+                    <p>Physical, biological, and biogeochemical pathways connecting glacier runoff to coastal
+                        productivity and food web structure.</p>
+                    <p class="keypubs"><a href="publications.html#pub-arimitsu-2008">Arimitsu et al. 2008</a>;
+                        <a href="publications.html#pub-arimitsu-2012">Arimitsu et al. 2012</a>;
+                        <a href="#pub-arimitsu-2016">Arimitsu et al. 2016</a>;
+                        <a href="#pub-arimitsu-2018">Arimitsu et al. 2018</a>;
+                        <a href="publications.html#pub-fellman-2015">Fellman et al. 2015</a>;
+                        <a href="publications.html#pub-oneel-2015">O'Neel et al. 2015</a>;
+                        <a href="publications.html#pub-renner-2012">Renner et al. 2012</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Forward-looking agenda, organized as Observe / Understand / Act -->
+        <section id="agenda" class="fade-in">
+            <h2 class="section-header">Research Priorities</h2>
+            <div class="ob-grid">
+                <div class="ob-card pillar">
+                    <p class="word">Observe</p>
+                    <p class="lede">Sustain the observations needed to understand a changing ocean.</p>
                     <ul>
-                        <li>Quantitative ecology and statistical modeling</li>
-                        <li>Marine predator and forage fish survey methods</li>
-                        <li>Marine heatwave impacts on ecosystems</li>
-                        <li>Glacier fjord ecosystems</li>
-                        <li>Wildlife monitoring and conservation</li>
-                        <li>Spatiotemporal modeling and mapping</li>
+                        <li>Protect and extend long-term ecological time series as scientific infrastructure.</li>
+                        <li>Keep seabird, forage fish, and ocean-condition surveys continuous across funding cycles.</li>
                     </ul>
-
-                     <h3>Education</h3>
-                    <div class="education-item">
-                        <h4>PhD - Fisheries</h4>
-                        <p><em>University of Alaska Fairbanks, School of Fisheries and Ocean Sciences - 2016</em></p>
-                    </div>
-                    <div class="education-item">
-                        <h4>MSc - Fisheries</h4>
-                        <p><em>University of Alaska Fairbanks, School of Fisheries and Ocean Sciences - 2009</em></p>
-                    </div>
-                    <div class="education-item">
-                        <h4>Secondary Education Teaching Credential Program</h4>
-                        <p><em>Humboldt State University - 2000</em></p>
-                    </div>
-                    <div class="education-item">
-                        <h4>BA - Biology</h4>
-                        <p><em>University of California Santa Cruz - 1998</em></p>
-                    </div>
-
-                    <h3>Professional Experience</h3>
-
-                    <div class="experience-item">
-                        <h4>Marine Ecologist</h4>
-                        <h5>Ocean Bight LLC</h5>
-                        <p class="experience-dates"><em>Current</em></p>
-                        <ul>
-                            <li>Independent consulting on marine ecosystem research, statistical modeling, and science communication</li>
-                            <li>Gulf Watch Alaska Pelagic Component Lead and Principal Investigator on Forage Fish Monitoring Project</li>
-                            <li>Board of Directors, Institute for Seabird Research and Conservation </li>
-                            <li>Climate Science Bridge Fellowship 2026</li>
-                        </ul>
-                    </div>
-                    <div class="experience-item">
-                        <h4>Research Ecologist</h4>
-                        <h5>U.S. Geological Survey, Alaska Science Center</h5>
-                        <p class="experience-dates"><em>2010 – 2025</em></p>
-                        <ul>
-                            <li>Seabird and Forage Fish Program Lead: supervisory project management, interdisciplinary marine ecosystem research, and vessel-based fish and wildlife surveys</li>
-                            <li><a href="https://gulfwatchalaska.org/" target="_blank">Gulf Watch Alaska</a> Pelagic Component Lead: coordinated long-term monitoring and integrated research programs for killer whales, humpback whales, marine birds, and forage fish in the northern Gulf of Alaska</li>
-                        </ul>
-                    </div>
-                    <div class="experience-item">
-                        <h4>Fishery Biologist</h4>
-                        <h5>U.S. Geological Survey, Alaska Science Center</h5>
-                        <p class="experience-dates"><em>2002 – 2010</em></p>
-
-                    </div>
-                    <div class="experience-item">
-                        <h4>Seasonal Field Biologist</h4>
-                        <h5>U.S. Geological Survey, Alaska Science Center</h5>
-                        <p class="experience-dates"><em>1998 – 2001</em></p>
-                        
-                    </div>
-                   
-                    <h3>Technical Training and Awards</h3>
+                </div>
+                <div class="ob-card pillar">
+                    <p class="word">Understand</p>
+                    <p class="lede">Advance discovery through integration and new methods.</p>
                     <ul>
-                        <li>Science before Statistics: Structural Causal Models Workshop May 2026</li>
-                        <li>AI Upskilling Workshop May 2025</li>
-                        <li>Advanced R Programming for Fisheries Scientists</li>
-                        <li>Fisheries acoustics</li>
-                        <li>Statistical analysis (e.g., Community Ecology, Spatial models, GAMs, Bayesian models in
-                            Stan, time series)</li>
-                        <li>Remote sensing </li>
-                        <li>Scientific writing and communication</li>
+                        <li>Develop early-warning indicators that combine predator observations, prey fields, and
+                            ocean conditions.</li>
+                        <li>Apply open, reproducible spatiotemporal and Bayesian modeling workflows.</li>
+                    </ul>
+                </div>
+                <div class="ob-card pillar">
+                    <p class="word">Apply</p>
+                    <p class="lede">Turn knowledge into conservation and informed decisions.</p>
+                    <ul>
+                        <li>Produce population assessments that support
+                            interventions.</li>
+                        <li>Connect independent researchers, universities, nonprofits, and agencies.</li>
+                        <li>Communicate findings clearly to managers and the public.</li>
                     </ul>
                 </div>
             </div>
         </section>
-        <!-- Featured Publications Section (moved from index.html) -->
-        <section id="publications">
+
+        <!-- 5. Leadership separated from employment -->
+        <section id="leadership" class="fade-in">
+            <h2 class="section-header">Scientific Leadership and Appointments</h2>
+            <div class="ob-card">
+                <table class="appt">
+                    <tr><th>Role</th><th>Organization</th><th>Dates</th></tr>
+                    <tr><td>Marine Scientist (founder)</td><td>Ocean Bight LLC</td><td class="when">2025&ndash;present</td></tr>
+                    <tr><td>Pelagic Component Lead</td><td><a href="https://gulfwatchalaska.org/" target="_blank">Gulf Watch Alaska</a></td><td class="when">2017&ndash;present</td></tr>
+                    <tr><td>Principal Investigator, Forage Fish Monitoring</td><td>Gulf Watch Alaska (Exxon Valdez Oil Spill Trustee Council)</td><td class="when">2012&ndash;present; funded through FY31</td></tr>
+                    <tr><td>Board of Directors</td><td><a href="https://isrcmiddleton.org/" target="_blank">Institute for Seabird Research and Conservation</a></td><td class="when">2026&ndash;present</td></tr>
+                    <tr><td>Affiliate Researcher</td><td>University of Alaska Fairbanks</td><td class="when">2026&ndash;present</td></tr>
+                    <tr><td>Climate Science Fellow</td><td>Surge Climate Talent</td><td class="when">2026</td></tr>
+                    <tr><td>Seabird and Forage Fish Program Lead</td><td>U.S. Geological Survey, Alaska Science Center</td><td class="when">2010&ndash;2025</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. Featured publications: one line of significance each, full list elsewhere -->
+        <section id="publications" class="fade-in">
             <h2 class="section-header">Featured Publications</h2>
-            <p class="section-subtitle">A selection of key research highlighting work on marine heatwaves, ecosystem
-                dynamics, and wildlife responses to environmental change. Full publication list available <a
-                    href="https://scholar.google.com/citations?user=qswPFtAAAAAJ&hl=en" target="_blank">here</a>.</p>
-            <div class="publications-grid">
-                <article class="publication-card fade-in" id="pub-stoner-2026">
-                    <span class="publication-year">2026</span>
-                    <h3>Spatiotemporal species distribution models of colony census and at-sea survey data for Fratercula cirrhata (Tufted Puffin) and F. corniculata (Horned Puffin) reveal long-term declines in Kodiak, Alaska</h3>
-                    <p class="publication-authors">Katelyn A Stoner, Robin M Corcoran, Mayumi L Arimitsu, John F Piatt, Donald E Lyons</p>
-                    <p class="publication-summary">Using long-term colony counts and ship-based at-sea surveys from the Kodiak Archipelago, this study found substantial long-term declines in both Tufted and Horned Puffins since 1975 and showed that both survey methods can effectively estimate trends for burrow-nesting puffins.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.1093/ornithapp/duag053" target="_blank">Ornithological Applications, 2026, duag053. https://doi.org/10.1093/ornithapp/duag053</a>
-                    </p>
-                    <button class="abstract-toggle button-small">&rsaquo;</button>
-                    <div class="publication-abstract">
-                        <p>The conservation status of Fratercula cirrhata (Tufted Puffin) in the Gulf of Alaska ecosystem, which supports &gt;30-40% of the global population, remains unclear owing to limited or inconsistent monitoring strategies. With similar challenges and less data, the status of the ecologically similar F. corniculata (Horned Puffin) is even less certain. To address these issues, we compiled and analyzed 2 independent long-term datasets collected in the Kodiak Archipelago, Alaska, USA (56-59°N, 151-155°W): (1) counts of puffins attending 322 colonies collected from 1975 to 2021 and (2) at-sea densities from 8,954 ship-based transect samples collected during the breeding season from 1975 to 2022. We compared separate joint species distribution models for each survey data type to estimate abundance and long-term trends of F. cirrhata and F. corniculata. Model estimates suggest that the current population (median ± 95% CI) of F. cirrhata includes 538,435 (± 45.4%) individuals at sea and 92,206 (± 36.4%) individuals at colonies, representing overall log-linear declines of 50% at sea and 88% at colonies since 1975. Current estimates for F. corniculata include 44,790 (± 65.0%) individuals at sea, and 8,165 (± 50.4%) individuals at colonies, representing overall log-linear declines of 22% at sea and 67% at colonies since 1975. Parallel trends derived from at-sea and colony surveys, despite measuring different segments of the population, provide strong evidence that both methods can be used effectively to estimate trends of burrow-nesting puffins. Steep declines of both puffin species in the Gulf of Alaska align with declines of other breeding seabirds and point to climate driven changes in food supplies as likely factors influencing seabird populations in the region.</p>
-                    </div>
-                </article>
-                <article class="publication-card fade-in" id="pub-sydeman-2025">
-                    <span class="publication-year">2025</span>
-                    <h3>Interdecadal shifts in seabird distributions relative to the velocity of climate change in the Northeast Pacific Ocean: a long-term observational study</h3>
-                    <p class="publication-authors">Sydeman WJ, BH Hoover, G Koval, SA Thompson, M García-Reyes, ML Arimitsu, JF Piatt, KJKuletz </p>
-                    <p class="publication-summary">This study used joint species distribution models to test whether shifts in predicted seabird densities across the Northeast Pacific match movements of sea surface temperature isotherms (velocity of climate change). Results show species-dependent decadal-scale redistributions align with changing ocean temperatures across multiple large marine ecosystems.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.3354/meps15024" target="_blank">Marine Ecology Progress Series, https://doi.org/10.3354/meps150249</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Climate change is altering marine habitats, prompting shifts in the distribution of marine organisms as they seek to occupy preferred environmental conditions. This study examines whether seabird redistributions in the Northeast Pacific Ocean correspond to spatial displacements in sea surface temperature isotherms, also known as the velocity of climate change (VoCC). Using 47 yr (1975-2021) of breeding season seabird observations archived in the North Pacific Pelagic Seabird Database, we applied Vector Autoregressive Spatio-Temporal modeling to analyze distributional changes for 9 taxonomic groups. We assessed leading edge, range core, center of gravity, and area-occupied metrics, and related these to VoCC. Our results reveal substantial decadal variation in seabird distributions, particularly during 2 periods of major oceanographic change: 1991-2010, when isotherms shifted southeastward in the Gulf of Alaska, and 2001-2021, when isotherms shifted strongly northwestward in both the Gulf of Alaska and Eastern Bering Sea. Most seabird groups expanded their range eastward during the first period and shifted westward or northward during the latter. The magnitude of longitudinal shifts generally exceeded that of latitudinal shifts. Increased area occupied was noted for auklets, murres, and shearwaters in the Bering Sea, corresponding to northward leading edge movements. Our findings highlight complexity in seabird distributional responses to climate-driven habitat changes in the Northeast Pacific.</p>
-                    </div>
-                </article>
-                <article class="publication-card fade-in" id="pub-singh-2025">
-                    <span class="publication-year">2025</span>
-                    <h3>Small fish, big implications: considerations for an ecosystem approach to capelin fisheries management</h3>
-                    <p class="publication-authors">Singh W, JT Trochta, HM Murphy, DW McGowan, AT Adamack, ML Arimitsu, B Barðarson, H Björnsson, B Bogstad, M Boudreau, C Chanbers, H Gjøsæter, T Jansen, S Jónsson, S Kvamsdal, RS Lewis, N Mikkelson, T Pedersen, AH Olafsdottir, M Oostdijk, T Silva, G Skaret, RM Suryan, S Subbey </p>
-                    <p class="publication-summary">A team of multidisciplinary experts critically evaluated how well current management of four major capelin stocks (Barents Sea, Iceland-East Greenland-Jan Mayen, Newfoundland–Labrador, and Alaska) aligns with an Ecosystem Approach to Fisheries Management.</p>
-                    <p class="publication-journal">
-                        <a href="https://link.springer.com/article/10.1007/s11160-025-09986-z" target="_blank">Reviews in Fish Biology and Fisheries, https://doi.org/10.1007/s11160-023-09765-9</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Climate-driven changes in the Subarctic will directly impact capelin populations and the ecosystem they inhabit, including their predators, prey, and physical habitats. Consequently, incorporating ecosystem considerations in future capelin fisheries management is crucial. In this study, a multidisciplinary group of experts critically evaluated whether the current capelin stock assessment and management frameworks for the four main capelin stocks in the Barents Sea (BS), Iceland-East Greenland-Jan Mayen (IEGJM), Newfoundland and Labrador shelf (NL) and Alaska (AK) align with the principles of an Ecosystem Approach to Fisheries Management (EAFM). An evidence-based ranking of our knowledge on current capelin dynamics across ecological, economic, and social dimensions was conducted, using expert knowledge supported by literature. This exercise also identified data currently used for assessment and management, which highlighted that the existing capelin assessment frameworks include varying degrees of EAFM elements across stocks, such as considerations of trophic interactions, bottom-up processes, accounting for ecosystem uncertainty, and stakeholder engagement in the advisory process. Nonetheless, there is room for improvement where data and knowledge are lacking. We provide some key tactical (short-term) and strategic (long-term) recommendations from our perspective on what is required to ensure the sustainable management of capelin in the circumpolar region over the coming decades.</p>
-                    </div>
-                </article>
-                <article class="publication-card fade-in" id="pub-piatt-2024">
-                    <span class="publication-year">2024</span>
-                    <h3>Mechanisms by which marine heatwaves affect seabirds</h3>
-                    <p class="publication-authors">Piatt JF, Arimitsu ML, Thompson SA, Suryan R, Wilson RP, Elliott
-                        KH, Sydeman WJ</p>
-                    <p class="publication-summary">We identified four main mechanisms by which marine
-                        heatwaves affect seabirds: habitat modification, physiological forcing, behavioral
-                        responses, and ecological processes/species interactions.</p>
-                    <p class="publication-journal">
-                        <a href="https://www.int-res.com/articles/meps_oa/m737p001.pdf" target="_blank">Marine
-                            Ecology Progress Series, 737, 1-23.</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Marine heatwaves (MHWs) are characterized by periods of extreme warming of local to
-                            basin-scale marine habitat. Effects of MHWs on some seabirds (e.g. mass die-offs) are
-                            well documented, but mechanisms by which seabirds respond to MHWs remain poorly
-                            understood. Following from a symposium at the 3rd World Seabird Conference, this Theme
-                            Section presents recent research to address this knowledge gap. Studies included here
-                            spanned one or more MHW event, at spatial scales from individual seabird colonies to
-                            large marine ecosystems in subtropical, temperate, and polar oceans, and over timespans
-                            from months to decades. The findings indicate that MHWs can affect seabirds directly by
-                            creating physiological heat stress that affects behavior or survival, or indirectly by
-                            disrupting seabird food webs. Most seabird species have experienced limited effects from
-                            MHWs to date, owing to ecological and behavioral adaptations that buffer MHW effects.
-                            However, the intensity and frequency of MHWs is increasing due to global warming, and
-                            more seabird species may have difficulty coping with future heatwave events.</p>
-                    </div>
-                </article>
-
-
-                <article class="publication-card fade-in" id="pub-crowell-arimitsu-2023">
-                    <span class="publication-year">2023</span>
-                    <h3>Climate change and pulse migration: intermittent Chugach Inuit occupation of glacial fiords
-                        on the Kenai Coast, Alaska</h3>
-                    <p class="publication-authors">Crowell AL and Arimitsu ML</p>
-                    <p class="publication-summary">This study examines the pulse migration of Chugach Inuit in
-                        southern coastal Alaska in response to climate change, synthesizing archaeological evidence
-                        and contemporary ecological knowledge to understand their resilient adaptation strategies.
-                    </p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.3389/fearc.2023.1145220" target="_blank">Frontiers in
-                            Environmental Archaeology, 2:1145220. doi:10.3389/fearc.2023.1145220</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>For millennia, Inuit peoples of the Arctic and Subarctic have been challenged by the
-                            impacts of climate change on the abundance of key subsistence species. Responses to
-                            climate-induced declines in animal populations included switching to alternative food
-                            sources and/or migrating to regions of greater availability. We examine these dynamics
-                            for the Chugach Inuit (Sugpiat) people of southern coastal Alaska by synthesizing a
-                            large body of evidence from archeological sites, including radiocarbon dates and
-                            archaeofaunal assemblages, and by applying contemporary knowledge of glaciomarine
-                            ecosystems, spatial patterns of resource richness, and ocean-climate induced regime
-                            shifts in the Gulf of Alaska. We hypothesize that Chugach groups migrated from Cook
-                            Inlet and Prince William Sound to the Kenai Peninsula during periods of low sea surface
-                            temperatures (SSTs) to harvest harbor seals, which were seasonally aggregated near
-                            tidewater glaciers during pupping season, as well as piscivorous seabirds, Pacific cod,
-                            and other species that thrive under cool ocean conditions. During warming phases, the
-                            Chugach returned to Cook Inlet and Prince William Sound to fish for salmon and other
-                            species that abound during higher SSTs. Drivers of this coupled human-natural system of
-                            repeated (pulse) migration include the Pacific Decadal Oscillation (PDO), the dominant
-                            pattern of sea surface temperatures in the North Pacific that has been shown to generate
-                            step-like regime shifts in the marine food web; and coastal glaciers that structure the
-                            functioning of fiord ecosystems and support high levels of biological productivity. The
-                            culturally-constructed Chugach niche in the glaciomarine habitat of the Gulf of Alaska
-                            was based on intergenerationally transmitted ecological knowledge that enabled a
-                            resilient, mobile response to climate and resource variation.</p>
-                    </div>
-                </article>
-
-                <!-- Publication 1 -->
-                <article class="publication-card fade-in" id="pub-arimitsu-2023">
-                    <span class="publication-year">2023</span>
-                    <h3>Joint spatiotemporal models to predict seabird densities at sea</h3>
-                    <p class="publication-authors"> Arimitsu, ML, JF Piatt, JT Thorson, KJ Kuletz, GS Drew, SK
-                        Schoen, DA Cushing, C Kroeger, and WJ Sydeman</p>
-                    <p class="publication-summary">Using nearly 50 years of at-sea surveys archived in the <a
-                            href="https://www.usgs.gov/centers/alaska-science-center/science/north-pacific-pelagic-seabird-database"
-                            target="_blank">North Pacific Pelagic Seabird Database (NPPSD)</a>, this study used
-                        joint species distribution models to predict monthly seabird densities in Cook Inlet, Alaska
-                        for marine spatial planning and
-                        conservation management.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.3389/fmars.2023.1078042" target="_blank">Frontiers in Marine
-                            Science. https://doi.org/10.3389/fmars.2023.1078042</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p> Seabirds are abundant, conspicuous members of marine ecosystems worldwide. Synthesis of
-                            distribution data compiled over time is required to address regional management issues
-                            and understand ecosystem change. Major challenges when estimating seabird densities at
-                            sea arise from variability in dispersion of the birds, sampling effort over time and
-                            space, and differences in bird detection rates associated with survey vessel type. Using
-                            a novel approach for modeling seabirds at sea, we applied joint dynamic species
-                            distribution models (JDSDM) with a vector-autoregressive spatiotemporal framework to
-                            survey data collected over nearly five decades and archived in the North Pacific Pelagic
-                            Seabird Database. We produced monthly gridded density predictions and abundance
-                            estimates for 8 species groups (77% of all birds observed) within Cook Inlet, Alaska.
-                            JDSDMs included habitat covariates to inform density predictions in unsampled areas and
-                            accounted for changes in observed densities due to differing survey methods and
-                            decadal-scale variation in ocean conditions. The best fit model provided a high level of
-                            explanatory power (86% of deviance explained). Abundance estimates were reasonably
-                            precise, and consistent with limited historical studies. Modeled densities identified
-                            seasonal variability in abundance with peak numbers of all species groups in July or
-                            August. Seabirds were largely absent from the study region in either fall (e.g.,
-                            murrelets) or spring (e.g., puffins) months, or both periods (shearwaters). Our results
-                            indicated that pelagic shearwaters (Ardenna spp.) and tufted puffin (Fratercula
-                            cirrhata) have declined over the past four decades and these taxa warrant further
-                            investigation into underlying mechanisms explaining these trends. JDSDMs provide a
-                            useful tool to estimate seabird distribution and seasonal trends that will facilitate
-                            risk assessments and planning in areas affected by human activities such as oil and gas
-                            development, shipping, and offshore wind and renewable energy.</p>
-                    </div>
-                </article>
-
-                <!-- Publication 2 (Moved Up - Arimitsu et al. 2021 GCB) -->
-                <article class="publication-card fade-in" id="pub-arimitsu-2021">
-                    <span class="publication-year">2021</span>
-                    <h3>Heatwave-induced synchrony within forage fish portfolio disrupts energy flow to top pelagic
-                        predators</h3>
-                    <p class="publication-authors">Arimitsu, ML, JF Piatt, RM Suryan, S Batten, MA Bishop, R
-                        Campbell, H Coletti, D Cushing, K Gorman, S Hatch, R Hopcroft, K Kuletz, C
-                        Marsteller, C McKinstry, D McGowan, J Moran, WS Pegau, A Schaeffer, S Schoen, J Straley, and V von
-                        Biela </p>
-                    <p class="publication-summary">The 2014–2016 Pacific marine heatwave caused a simultaneous
-                        collapse
-                        in abundance and quality of key Gulf of Alaska forage fish, leading to widespread food web
-                        disruption and mass mortalities among higher predators.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.1111/gcb.15556" target="_blank">Global Change Biology, 27,
-                            1859–1878. doi:10.1111/gcb.15556</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>During the Pacific marine heatwave of 2014–2016, abundance and quality of several key
-                            forage
-                            fish species in the Gulf of Alaska were simultaneously reduced throughout the system.
-                            Capelin (Mallotus catervarius), sand lance (Ammodytes personatus), and herring (Clupea
-                            pallasii) populations were at historically low levels, and within this community abrupt
-                            declines in portfolio effects identify trophic instability at the onset of the heatwave.
-                            Although compensatory changes in age structure, size, growth or energy content of forage
-                            fish were observed to varying degrees among all these forage fish, none were able to
-                            fully
-                            mitigate adverse impacts of the heatwave, which likely included both top-down and
-                            bottom-up
-                            forcing. Notably, changes to the demographic structure of forage fish suggested
-                            size-selective removals typical of top-down regulation. At the same time, changes in
-                            zooplankton communities may have driven bottom-up regulation as copepod community
-                            structure
-                            shifted toward smaller, warm water species, and euphausiid biomass was reduced owing to
-                            the
-                            loss of cold-water species. Mediated by these impacts on the forage fish community, an
-                            unprecedented disruption of the normal pelagic food web was signaled by higher trophic
-                            level
-                            disruptions during 2015–2016, when seabirds, marine mammals, and groundfish experienced
-                            shifts in distribution, mass mortalities, and reproductive failures. Unlike
-                            decadal-scale
-                            variability underlying ecosystem regime shifts, the heatwave appeared to temporarily
-                            overwhelm the ability of the forage fish community to buffer against changes imposed by
-                            warm
-                            water anomalies, thereby eliminating any ecological advantages that may have accrued
-                            from
-                            having a suite of coexisting forage species with differing life-history compensations.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- Publication 3 (Was 2 - Suryan et al. 2021 Sci Rep) -->
-                <article class="publication-card fade-in" id="pub-suryan-2021">
-                    <span class="publication-year">2021</span>
-                    <h3>Ecosystem response persists after a prolonged marine heatwave</h3>
-                    <p class="publication-authors">R Suryan, ML Arimitsu, H Coletti, R Hopcroft, M Lindeberg, S
-                        Barbeaux,
-                        S Batten, W Burt, MA Bishop, J Bodkin, R Brenner, R Campbell, D Cushing, S Danielson, M Dorn,
-                        B
-                        Drummond, D Esler, T Gelatt, D Hanselman, S Hatch, S Haught, K Holderied, K Iken, D Irons, A
-                        Kettle, D Kimmel, B Konar, K Kuletz, B Laurel, J Maniscalco, C Matkin, C McKinstry, D
-                        Monson, J
-                        Moran, D Olsen, W Palsson, W Pegau, J Piatt, L Rogers, N Rojek, A Schaefer, I Spies, J
-                        Straley,
-                        S Strom, K Sweeney, M Szymkowiak, B Weitzman, E Yasumiishi, S Zador</p>
-                    <p class="publication-summary">Long-term ecosystem monitoring in the Gulf of Alaska revealed
-                        that
-                        the 2014–2016 marine heatwave caused abrupt, persistent changes across the food web, highlighting lasting shifts in community structure in the years following the onset of the heatwave.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.1038/s41598-021-83818-5" target="_blank">Scientific Reports, 11,
-                            6235 (2021). doi:10.1038/s41598-021-83818-5</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Some of the longest and most comprehensive marine ecosystem monitoring programs were
-                            established in the Gulf of Alaska following the environmental disaster of the Exxon
-                            Valdez
-                            oil spill over 30 years ago. These monitoring programs have been successful in assessing
-                            recovery from oil spill impacts, and their continuation decades later has now provided
-                            an
-                            unparalleled assessment of ecosystem responses to another newly emerging global threat,
-                            marine heatwaves. The 2014–2016 northeast Pacific marine heatwave (PMH) in the Gulf of
-                            Alaska was the longest lasting heatwave globally over the past decade, with some
-                            cooling,
-                            but also continued warm conditions through 2019. Our analysis of 187 time series from
-                            primary production to commercial fisheries and nearshore intertidal to offshore oceanic
-                            domains demonstrate abrupt changes across trophic levels, with many responses persisting
-                            up
-                            to at least 5 years after the onset of the heatwave. Furthermore, our suite of metrics
-                            showed novel community-level groupings relative to at least a decade prior to the
-                            heatwave.
-                            Given anticipated increases in marine heatwaves under current climate projections, it
-                            remains uncertain when or if the Gulf of Alaska ecosystem will return to a pre-PMH
-                            state.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- Publication - Piatt et al. 2021 -->
-                <article class="publication-card fade-in" id="pub-piatt-2021-arctic">
-                    <span class="publication-year">2021</span>
-                    <h3>Kittlitz's Murrelet Seasonal Distribution and Post-breeding Migration from the Gulf of
-                        Alaska to the Arctic Ocean</h3>
-                    <p class="publication-authors">Piatt JF, Douglas DC, Arimitsu ML, Kissling ML, Madison EN,
-                        Schoen SK, Kuletz KJ, Drew GS</p>
-                    <p class="publication-summary">Using satellite tracking, this study revealed that Kittlitz's
-                        Murrelets make extensive post-breeding migrations from the Gulf of Alaska to the Arctic
-                        Ocean, traveling up to 4000 km and establishing this species as both sub-Arctic and Arctic.
-                    </p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.14430/arctic73992" target="_blank">Arctic, 74(4).
-                            doi:10.14430/arctic73992</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Kittlitz's Murrelets nest during summer in glaciated or recently deglaciated landscapes.
-                            To identify post-breeding migrations, we attached satellite transmitters to birds
-                            captured at sea in the Gulf of Alaska and Aleutian Islands and tracked 27 birds that
-                            migrated from capture areas. Post-breeding murrelets migrated toward the Bering Sea,
-                            with short periods of movement separated by short stopovers. Five Kittlitz's Murrelets
-                            tagged in Prince William Sound migrated to the Bering Sea by August and four continued
-                            north to the Arctic Ocean, logging 2500-4000 km of travel. Ship-based surveys confirmed
-                            substantial numbers migrate into the Arctic Ocean during autumn, with some birds
-                            spending winter and spring in the Bering Sea in association with ice-edge habitats
-                            before returning to summer breeding grounds.</p>
-                    </div>
-                </article>
-
-                <!-- Publication 4 -->
-                <article class="publication-card fade-in" id="pub-piatt-2020">
-                    <span class="publication-year">2020</span>
-                    <h3>Extreme mortality and reproductive failure of common murres resulting from the northeast
-                        Pacific
-                        marine heatwave of 2014–2016</h3>
-                    <p class="publication-authors">Piatt JF, JK Parrish, HM Renner, SK Schoen, TT Jones, ML
-                        Arimitsu,
-                        KJ Kuletz, B Bodenstein, M García-Reyes, RS Duerr, RM Corcoran, R Kaler, GJ McChesney, RT
-                        Golightly, HA Coletti, RM Suryan, HK Burgess, J Lindsey, K Lindquist, PM Warzybok, J
-                        Jahncke, J
-                        Roletto, WJ Sydeman.</p>
-                    <p class="publication-summary">The 2014–2016 Pacific marine heatwave drove simultaneous
-                        collapses in
-                        abundance and quality of key Gulf of Alaska forage fish, triggering widespread food web
-                        disruption and mass mortalities among top predators that could not be buffered by typical
-                        compensatory responses.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.1371/journal.pone.0226087" target="_blank">PLOS One 15:e0226087
-                            https://doi.org/10.1371/journal.pone.0226087</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>During the Pacific marine heatwave of 2014–2016, abundance and quality of several key
-                            forage
-                            fish species in the Gulf of Alaska were simultaneously reduced throughout the system.
-                            Capelin (Mallotus catervarius), sand lance (Ammodytes personatus), and herring (Clupea
-                            pallasii) populations were at historically low levels, and within this community abrupt
-                            declines in portfolio effects identify trophic instability at the onset of the heatwave.
-                            Although compensatory changes in age structure, size, growth or energy content of forage
-                            fish were observed to varying degrees among all these forage fish, none were able to
-                            fully
-                            mitigate adverse impacts of the heatwave, which likely included both top-down and
-                            bottom-up
-                            forcing. Notably, changes to the demographic structure of forage fish suggested
-                            size-selective removals typical of top-down regulation. At the same time, changes in
-                            zooplankton communities may have driven bottom-up regulation as copepod community
-                            structure
-                            shifted toward smaller, warm water species, and euphausiid biomass was reduced owing to
-                            the
-                            loss of cold-water species. Mediated by these impacts on the forage fish community, an
-                            unprecedented disruption of the normal pelagic food web was signaled by higher trophic
-                            level
-                            disruptions during 2015–2016, when seabirds, marine mammals, and groundfish experienced
-                            shifts in distribution, mass mortalities, and reproductive failures. Unlike
-                            decadal-scale
-                            variability underlying ecosystem regime shifts, the heatwave appeared to temporarily
-                            overwhelm the ability of the forage fish community to buffer against changes imposed by
-                            warm
-                            water anomalies, thereby eliminating any ecological advantages that may have accrued
-                            from
-                            having a suite of coexisting forage species with differing life-history compensations.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- Publication 5 -->
-                <article class="publication-card fade-in" id="pub-vonbiela-2019">
-                    <span class="publication-year">2019</span>
-                    <h3>Extreme reduction in nutritional value of a key forage fish during the Pacific marine
-                        heatwave
-                        of 2014-2016</h3>
-                    <p class="publication-authors">von Biela, VR, ML Arimitsu, JF Piatt, B Heflin, SK Schoen, JL
-                        Trowbridge, and CM Clawson</p>
-                    <p class="publication-summary">During the multi-year Pacific marine heatwave, Pacific sand lance
-                        in
-                        the Gulf of Alaska experienced up to an 89% reduction in energy content compared to
-                        pre-heatwave
-                        levels.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.3354/meps12891" target="_blank">Marine Ecology Progress Series,
-                            632,
-                            219-225. doi:10.3354/meps13160</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p> Pacific sand lance Ammodytes personatus are a key forage fish in the North Pacific
-                            for many species of salmon, groundfish, seabirds, and marine mammals and have historically been
-                            important to predators in relatively warm years. However, extreme declines in the nutritional
-                            value of sand lance in Prince William Sound, Alaska, USA, during 2012−2016 indicate that energy
-                            transfer from lower trophic levels to predators via sand lance may have been disrupted during the
-                            North Pacific marine heatwave in 2015 and 2016. Nutritional value (length, energy density, and
-                            whole-body energy) was measured in age-0 and age-1 sand lance collected during July in cool
-                            (2012−2013) and increasingly warm (2014−2016) years. The value of age-0 fish was relatively stable, with only minor differences among years for length and whole-body energy. By contrast, the
-                            value of age-1 fish significantly declined in 2015, and by 2016 they were 38% shorter and 13%
-                            lower in energy density compared to cooler years. This contributed to significant declines in
-                            whole-body energy of 44% in 2015 and 89% in 2016 compared to cooler years (2012−2014). The
-                            2015 sand lance cohort experienced little growth or lipid accumulation from July 2015 at age-0 to
-                            July 2016 at age-1. This effective disruption of energy flow through pelagic food webs probably
-                            contributed to population declines and/or breeding failures observed among several predators in
-                            the Gulf of Alaska and suggests that tipping points were reached during the heatwave.</p>
-                    </div>
-                </article>
-                <article class="publication-card fade-in" id="pub-arimitsu-2018">
-                    <span class="publication-year">2018</span>
-                    <h3>Tracing biogeochemical subsidies from glacier runoff into Alaska's coastal marine food webs
-                    </h3>
-                    <p class="publication-authors">Arimitsu ML, KA Hobson, DN Webber, JF Piatt, EW Hood, JB Fellman
-                    </p>
-                    <p class="publication-summary">Using multiple isotope tracers, this study revealed that 12-44%
-                        of organic matter in coastal marine food webs originates from glacier runoff, demonstrating
-                        important linkages between terrestrial and marine ecosystems in Alaska.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.1111/gcb.13875" target="_blank">Global Change Biology, 24(1),
-                            387-398. doi:10.1111/gcb.13875</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Nearly half of the freshwater discharge into the Gulf of Alaska originates from
-                            landscapes draining glacier runoff, but the influence of the influx of riverine organic
-                            matter on the trophodynamics of coastal marine food webs is not well understood. We
-                            quantified the ecological impact of riverine organic matter subsidies to glacier-marine
-                            habitats by developing a multi-trophic level Bayesian three-isotope mixing model. Based
-                            on isotopic measurements of potential baseline sources, ambient water and tissues of
-                            marine consumers, estimates of the riverine organic matter source contribution to upper
-                            trophic-level species including fish and seabirds ranged from 12% to 44%. Variability in
-                            resource use among similar taxa corresponded to variation in species distribution and
-                            life histories. This work demonstrates linkages between terrestrial and marine
-                            ecosystems, and facilitates a greater understanding of how climate-driven changes in
-                            freshwater runoff have the potential to alter food web dynamics within coastal marine
-                            ecosystems in Alaska.</p>
-                    </div>
-                </article>
-
-                <article class="publication-card fade-in" id="pub-arimitsu-2017-fisheries">
-                    <span class="publication-year">2017</span>
-                    <h3>Best practices for assessing forage fish fisheries−seabird resource competition</h3>
-                    <p class="publication-authors">W Sydeman, SA Thompson, T Anker-Nilssen, ML Arimitsu, A Bennison,
-                        S
-                        Bertrand, P Boersch-Supan, C Boyd, N Bransome, R Crawford, F Daunt, R Furness, D Gianuca, A
-                        Gladics, L Koehn, J Lang, E Logerwell, T Morris, E Phillips, J Provencher, A Punt, C Saraux,
-                        L
-                        Shannon, R Sherley, A Simeone, R Wanless, S Zador</p>
-                    <p class="publication-summary">Fisheries targeting forage fish and euphausiids may compete with
-                        seabirds for food, raising concerns about ecosystem impacts and prompting a call for
-                        integrated,
-                        scale-matched research methods to better assess and manage fisheries-seabird resource
-                        competition.</p>
-                    <p class="publication-journal">
-                        <a href="https://www.sciencedirect.com/science/article/abs/pii/S0165783617301455" target="_blank">Fisheries Research,
-                            194,
-                            129-140. doi:10.1016/j.fishres.2017.05.01</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Competition for shared prey resources between fisheries and seabirds is a global
-                            conservation
-                            concern. Effective ecosystem-based fisheries management requires robust assessments of
-                            the
-                            potential for such competition, but these assessments are often hampered by data
-                            limitations
-                            and methodological challenges. This paper reviews current approaches and proposes best
-                            practices for assessing forage fish fisheries–seabird resource competition. We highlight
-                            key
-                            data requirements, including spatially and temporally explicit data on fishery removals,
-                            seabird diet and consumption rates, and forage fish abundance and distribution. We
-                            advocate
-                            for integrated modeling approaches that can account for uncertainty and explore the
-                            potential impacts of different management scenarios on both fisheries and seabird
-                            populations. Adopting these best practices can lead to more reliable assessments of
-                            resource
-                            competition and better-informed management decisions to ensure the sustainability of
-                            forage
-                            fish populations and the seabirds that depend on them.</p>
-                    </div>
-                </article>
-
-                <!-- Publication (Arimitsu et al. 2016) -->
-                <article class="publication-card fade-in" id="pub-arimitsu-2016">
-                    <span class="publication-year">2016</span>
-                    <h3>Influence of glacier runoff on ecosystem structure in Gulf of Alaska fjords</h3>
-                    <p class="publication-authors">Arimitsu ML, Piatt JF, & Mueter F.</p>
-                    <p class="publication-summary">Glacial runoff shapes physical, nutrient, and biological
-                        gradients in
-                        Gulf of Alaska fjords, influencing phytoplankton, zooplankton, fish, and seabird
-                        communities, with future ecosystem changes expected as glacier runoff patterns continue to
-                        shift.</p>
-                    <p class="publication-journal">
-                        <a href="https://www.int-res.com/articles/meps_oa/m560p019.pdf" target="_blank">Marine
-                            Ecology
-                            Progress Series, 560,
-                            19-40. doi:10.3354/meps11888</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>To better understand the influence of glacier runoff on fjord ecosystems, we sampled
-                            oceanographic conditions, nutrients, zooplankton, forage fish and seabirds within 4
-                            fjords
-                            in coastal areas of the Gulf Alaska. We used generalized additive models and
-                            geostatistics
-                            to identify the range of glacier runoff influence into coastal waters within fjords of
-                            varying estuarine influence and topographic complexity. We also modeled the response of
-                            depth-integrated chlorophyll <em>a</em> concentration, copepod biomass, fish and seabird
-                            abundance to physical, nutrient and biotic predictor variables. The effects of glacial
-                            runoff were traced at least 10 km into coastal fjords by cold, turbid, stratified and
-                            generally nutrient-rich near-surface conditions. Glacially modified physical gradients,
-                            nutrient availability and among-fjord differences explained 67% of the variation in
-                            phytoplankton abundance, which is a driver of ecosystem structure at higher trophic
-                            levels.
-                            Copepod, euphausiid, fish and seabird distribution and abundance were related to
-                            environmental gradients that could be traced to glacial freshwater input, particularly
-                            turbidity and temperature. Seabird density was predicted by prey availability and
-                            silicate
-                            concentrations, which may be a proxy for upwelling areas where this nutrient is in
-                            excess.
-                            Similarities in ecosystem structure among fjords were attributable to an influx of cold,
-                            fresh and sediment-laden water, whereas differences were likely related to fjord
-                            topography
-                            and local differences in estuarine vs. ocean influence. We anticipate that continued
-                            changes
-                            in the timing and volume of glacial runoff will ultimately alter coastal ecosystems in
-                            the
-                            future.</p>
-                    </div>
-                </article>
-
-                <!-- Publication - Arimitsu et al. 2012 -->
-                <article class="publication-card fade-in" id="pub-arimitsu-2012">
-                    <span class="publication-year">2012</span>
-                    <h3>Oceanographic gradients and seabird prey community dynamics in glacial fjords</h3>
-                    <p class="publication-authors">Arimitsu ML, Piatt JF, Madison EN, Conaway JS, Hillgruber N</p>
-                    <p class="publication-summary">This study revealed how glacial fjord ecosystems are structured
-                        by sediment-laden glacial runoff, which creates distinct habitat zones affecting plankton,
-                        fish, and seabird distributions, particularly for the rare Kittlitz's murrelet.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.1111/j.1365-2419.2012.00616.x" target="_blank">Fisheries
-                            Oceanography, 21(2-3), 148-169. doi:10.1111/j.1365-2419.2012.00616.x</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Glacial fjord habitats are undergoing rapid change as a result of contemporary global
-                            warming, yet little is known about how glaciers influence marine ecosystems. These
-                            ecosystems provide important feeding, breeding and rearing grounds for a wide variety of
-                            marine organisms, including seabirds of management concern. We found high sediment load
-                            from glacial river runoff played a major role in structuring the fjord marine ecosystem.
-                            Submerged moraines isolated cool, fresh, stratified and silt-laden inner fjord habitats
-                            from oceanic influence. Near tidewater glaciers, surface layers of turbid glacial runoff
-                            limited availability of light to phytoplankton, but macrozooplankton were abundant in
-                            surface waters. Kittlitz's murrelets were associated with floating glacial ice, and they
-                            were more likely to occur near glaciers, in deeper water, and in areas with high
-                            acoustic backscatter.</p>
-                    </div>
-                </article>
-
-                <!-- Add new publication at the bottom -->
-                <article class="publication-card fade-in" id="pub-piatt-2007">
-                    <span class="publication-year">2008</span>
-                    <h3>Distribution and spawning dynamics of capelin (Mallotus villosus) in Glacier Bay, Alaska: A
-                        cold water refugium</h3>
-                    <p class="publication-authors">Arimitsu, ML, JF Piatt, MA Litzow, AA Abookire, MD Robards</p>
-                    <p class="publication-summary">In Alaska's glacial fjords, capelin are concentrated near
-                        tidewater glaciers in cool, turbid, waters with strong upwelling and high productivity. This
-                        work highlights the importance of glacier-influenced habitats for this key forage fish
-                        species.</p>
-                    <p class="publication-journal">
-                        <a href="https://doi.org/10.1111/j.1365-2419.2008.00470.x" target="_blank">Fisheries
-                            Oceanography,
-                            17, 137-146. https://doi.org/10.1111/j.1365-2419.2008.00470.x</a>
-                    </p>
-                    <button class="abstract-toggle button-small">›</button>
-                    <div class="publication-abstract">
-                        <p>Pacific capelin (Mallotus villosus) populations declined dramatically in the Northeastern
-                            Pacific following ocean warming after the regime shift of 1977, but little is known
-                            about the cause of the decline or the functional relationships between capelin and their
-                            environment. We assessed the distribution and abundance of spawning, non-spawning adult
-                            and larval capelin in Glacier Bay, an estuarine fjord system in southeastern Alaska. We
-                            used principal components analysis to analyze midwater trawl and beach seine data
-                            collected between 1999 and 2004 with respect to oceanographic data and other measures of
-                            physical habitat including proximity to tidewater glaciers and potential spawning
-                            habitat. Both spawning and non-spawning adult Pacific capelin were more likely to occur
-                            in areas closest to tidewater glaciers, and those areas were distinguished by lower
-                            temperature, higher turbidity, higher dissolved oxygen and lower chlorophyll a levels
-                            when compared with other areas of the bay. The distribution of larval Pacific capelin
-                            was not sensitive to glacial influence. Pre-spawning females collected farther from
-                            tidewater glaciers were at a lower maturity state than those sampled closer to tidewater
-                            glaciers, and the geographic variation in the onset of spawning is likely the result of
-                            differences in the marine habitat among sub-areas of Glacier Bay. Proximity to cold
-                            water in Glacier Bay may have provided a refuge for capelin during the recent warm years
-                            in the Gulf of Alaska.</p>
-                    </div>
-                </article>
-            </div>
+            <p class="section-subtitle">Selected papers, listed alphabetically. See the
+                <a href="publications.html">complete list of publications and data releases</a>.</p>
+            <ul class="pub-list">
+                <li id="pub-arimitsu-2016"><span class="cite"><strong>Arimitsu ML</strong>, Piatt JF, Mueter F. 2016. Influence of glacier runoff on ecosystem structure in Gulf of Alaska fjords. <em>Marine Ecology Progress Series</em> 560:19&ndash;40.</span>
+                    <span class="why">Linked glacier runoff gradients to fjord phytoplankton, zooplankton, fish, and seabird communities.</span>
+                    <a href="https://doi.org/10.3354/meps11888" target="_blank">doi:10.3354/meps11888</a></li>
+                <li id="pub-arimitsu-2018"><span class="cite"><strong>Arimitsu ML</strong>, Hobson KA, Webber DN, et al. 2018. Tracing biogeochemical subsidies from glacier runoff into Alaska's coastal marine food webs. <em>Global Change Biology</em> 24:387&ndash;398.</span>
+                    <span class="why">Isotope tracers showed that 12&ndash;44% of organic matter in coastal food webs originates from glacier runoff.</span>
+                    <a href="https://doi.org/10.1111/gcb.13875" target="_blank">doi:10.1111/gcb.13875</a></li>
+                <li id="pub-arimitsu-2021"><span class="cite"><strong>Arimitsu ML</strong>, Piatt JF, Suryan RM, et al. 2021. Heatwave-induced synchrony within forage fish portfolio disrupts energy flow to top pelagic predators. <em>Global Change Biology</em> 27:1859&ndash;1878.</span>
+                    <span class="why">Showed that the 2014&ndash;2016 heatwave depleted several forage fish species at once, removing the buffer that diverse prey normally provide to predators.</span>
+                    <a href="https://doi.org/10.1111/gcb.15556" target="_blank">doi:10.1111/gcb.15556</a></li>
+                <li id="pub-arimitsu-2023"><span class="cite"><strong>Arimitsu ML</strong>, Piatt JF, Thorson JT, et al. 2023. Joint spatiotemporal models to predict seabird densities at sea. <em>Frontiers in Marine Science</em>.</span>
+                    <span class="why">Used nearly 50 years of at-sea surveys to model seabird density and distribution across Alaska.</span>
+                    <a href="https://doi.org/10.3389/fmars.2023.1078042" target="_blank">doi:10.3389/fmars.2023.1078042</a></li>
+                <li id="pub-piatt-2020"><span class="cite">Piatt JF, Parrish JK, Renner HM, et al. 2020. Extreme mortality and reproductive failure of common murres resulting from the northeast Pacific marine heatwave of 2014&ndash;2016. <em>PLOS ONE</em> 15:e0226087.</span>
+                    <span class="why">About 62,000 emaciated murres washed ashore from California to Alaska; total mortality likely approached 1 million birds, with 22 colony reproductive failures in 2015&ndash;2017.</span>
+                    <a href="https://doi.org/10.1371/journal.pone.0226087" target="_blank">doi:10.1371/journal.pone.0226087</a></li>
+                <li id="pub-piatt-2024"><span class="cite">Piatt JF, <strong>Arimitsu ML</strong>, Thompson SA, et al. 2024. Mechanisms by which marine heatwaves affect seabirds. <em>Marine Ecology Progress Series</em> 737:1&ndash;8.</span>
+                    <span class="why">Framework of four mechanisms: habitat modification, physiological forcing, behavioral responses, and species interactions.</span>
+                    <a href="https://doi.org/10.3354/meps14625" target="_blank">doi:10.3354/meps14625</a></li>
+                <li id="pub-singh-2025"><span class="cite">Singh W, Trochta JT, Murphy HM, et al. 2025. Small fish, big implications: considerations for an ecosystem approach to capelin fisheries management. <em>Reviews in Fish Biology and Fisheries</em>.</span>
+                    <span class="why">International evaluation of how four major capelin stocks are managed against ecosystem-based fisheries principles.</span>
+                    <a href="https://doi.org/10.1007/s11160-025-09986-z" target="_blank">doi:10.1007/s11160-025-09986-z</a></li>
+                <li id="pub-stoner-2026"><span class="cite">Stoner KA, Corcoran RM, <strong>Arimitsu ML</strong>, Piatt JF, Lyons DE. 2026. Spatiotemporal species distribution models &hellip; reveal long-term declines of Tufted and Horned Puffins in Kodiak, Alaska. <em>Ornithological Applications</em> duag053.</span>
+                    <span class="why">Documented substantial puffin declines since 1975 and showed colony and at-sea surveys both estimate trends effectively.</span>
+                    <a href="https://doi.org/10.1093/ornithapp/duag053" target="_blank">doi:10.1093/ornithapp/duag053</a></li>
+                <li id="pub-suryan-2021"><span class="cite">Suryan RM, <strong>Arimitsu ML</strong>, Coletti HA, et al. 2021. Ecosystem response persists after a prolonged marine heatwave. <em>Scientific Reports</em> 11:6235.</span>
+                    <span class="why">Analysis of 187 time series from primary production to fisheries documented abrupt, persistent change across trophic levels.</span>
+                    <a href="https://doi.org/10.1038/s41598-021-83818-5" target="_blank">doi:10.1038/s41598-021-83818-5</a></li>
+                <li id="pub-sydeman-2025"><span class="cite">Sydeman WJ, Hoover BH, Koval G, et al. 2025. Interdecadal shifts in seabird distributions relative to the velocity of climate change in the Northeast Pacific Ocean. <em>Marine Ecology Progress Series</em> 772:1&ndash;20.</span>
+                    <span class="why">Species-specific, decade-scale seabird redistributions track shifting ocean temperature isotherms.</span>
+                    <a href="https://doi.org/10.3354/meps15024" target="_blank">doi:10.3354/meps15024</a></li>
+                <li id="pub-vonbiela-2019"><span class="cite">von Biela VR, <strong>Arimitsu ML</strong>, Piatt JF, et al. 2019. Extreme reduction in nutritional value of a key forage fish during the Pacific marine heatwave. <em>Marine Ecology Progress Series</em> 613:171&ndash;182.</span>
+                    <span class="why">Sand lance energy content fell by up to 89% during the heatwave.</span>
+                    <a href="https://doi.org/10.3354/meps12891" target="_blank">doi:10.3354/meps12891</a></li>
+            </ul>
         </section>
 
-        <!-- Image Gallery Carousel -->
-        <section id="image-gallery">
-            <h2 class="section-header">Field Highlights</h2>
-            <div class="carousel">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <img src="images/research2.jpg" alt="Gallery Image 1">
-                    </div>
-                    <div class="carousel-item">
-                        <img loading="lazy" decoding="async" src="images/web/research4.jpg" alt="Gallery Image 2">
-                    </div>
-                    <div class="carousel-item">
-                        <img loading="lazy" decoding="async" src="images/web/research8.jpg" alt="Gallery Image 3">
-                    </div>
-                    <div class="carousel-item">
-                        <img loading="lazy" decoding="async" src="images/web/research9.jpg" alt="Gallery Image 4">
-                    </div>
-                    <div class="carousel-item">
-                        <img loading="lazy" decoding="async" src="images/web/research11.jpg" alt="Gallery Image 5">
-                    </div>
-                    <div class="carousel-item">
-                        <img loading="lazy" decoding="async" src="images/web/research12.jpg" alt="Gallery Image 5">
-                    </div>
-                    <div class="carousel-item">
-                        <img loading="lazy" decoding="async" src="images/web/research16.jpg" alt="icy research" title="Marine field research">
-                    </div>
-                </div>
-                <div class="carousel-controls">
-                    <button class="carousel-control carousel-prev">&lt;</button>
-                    <button class="carousel-control carousel-next">&gt;</button>
-                </div>
-            </div>
-        </section>
+        <p class="section-subtitle">Need a copy of a paper or report? <a href="index.html#contact">Contact me</a> to request a PDF.</p>
 
         <footer class="site-footer">
             <div class="footer-content">
-                <p>&copy; 2026 Ocean Bight, LLC 
-                <a href="LICENSE" target="_blank">Code: MIT</a> | 
-                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Content: CC BY 4.0</a></p>
+                <p>&copy; 2026 Ocean Bight, LLC
+                    <a href="LICENSE" target="_blank">Code: MIT</a> |
+                    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Content: CC BY 4.0</a></p>
             </div>
         </footer>
     </main>
 
     <script src="script.js" defer></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "87fd5b4c79b349938bb412479fb900a3"}'></script><!-- End Cloudflare Web Analytics --></body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "87fd5b4c79b349938bb412479fb900a3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
 
 </html>
